@@ -1,21 +1,135 @@
-/******************************************
-/* CSS
-/*******************************************/
-
-/* Box Model Hack */
-*{
+* {
   box-sizing: border-box;
 }
 
-/******************************************
-/* LAYOUT
-/*******************************************/
-img{
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f6f8fb;
+  color: #172033;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.search-panel,
+.results-panel {
+  background: #fff;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(23, 32, 51, 0.08);
+}
+
+.search-panel {
+  margin-bottom: 20px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+label {
   display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+}
+
+input,
+button {
+  min-height: 44px;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #b9c3d4;
+  padding: 0 12px;
+}
+
+button {
+  border: 0;
+  padding: 0 18px;
+  background: #3157d5;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+#statusMessage {
+  min-height: 1.5em;
+  margin: 16px 0 0;
+  color: #3157d5;
+}
+
+#statusMessage.error {
+  color: #b42318;
+}
+
+.results-panel {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
   margin: 0 auto;
 }
 
+#decision {
+  min-height: 2em;
+  color: #243b7a;
+}
 
-/******************************************
-/* ADDITIONAL STYLES
-/*******************************************/
+#locations {
+  font-weight: 700;
+}
+
+.rules {
+  margin-bottom: 6px;
+  color: #526071;
+}
+
+@media (max-width: 680px) {
+  .app {
+    width: min(100% - 20px, 960px);
+    padding: 24px 0;
+  }
+
+  .search-row,
+  .results-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .search-row {
+    display: grid;
+  }
+}

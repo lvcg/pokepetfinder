@@ -1,27 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-    	<meta charset="utf-8">
-    	<meta name="description" content="This is where your description goes">
-    	<meta name="keywords" content="one, two, three">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Check whether a Pokemon would make a safe household pet.">
+    <title>Poke Pet Finder</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="search-panel">
+        <h1>Would this Pokemon make a good pet?</h1>
 
-		<title>Poke Pet Checker</title>
+        <form id="pokemonForm">
+          <label for="pokemonName">Pokemon name</label>
+          <div class="search-row">
+            <input id="pokemonName" type="text" name="pokemon" placeholder="Eevee" autocomplete="off">
+            <button id="searchButton" type="submit">Get Pokemon</button>
+          </div>
+        </form>
 
-		<!-- external CSS link -->
-		<link rel="stylesheet" href="css/normalize.css">
-		<link rel="stylesheet" href="css/style.css">
-	</head>
-	<body>
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+      </section>
 
-		<h1>Would this pokemon make a good pet ?</h1>
-		<input type="text" name="" value="">
-		<button type="button" name="button">Get Pokemon</button>
+      <section class="results-panel" aria-label="Pokemon pet compatibility result">
+        <img id="pokemonImage" src="img/pokemon.jpeg" alt="Pokemon placeholder">
+        <div>
+          <h2 id="decision"></h2>
+          <p id="locations"></p>
+          <p class="rules">Dangerous types: fire, electric, fighting, poison, psychic, ghost.</p>
+          <p class="rules">Pokemon over 7 feet tall or 400 pounds are not considered suitable pets.</p>
+        </div>
+      </section>
+    </main>
 
-		<h2></h2>
-		<h3 id="locations"></h3>
-		<img src="img/pokemon.jpeg" alt="">
-		<h4>the following types are considered dangerous : 'fire','electric','poison','ghost</h4>
-		<h4>Height over 7ft  & weight over 400lbs are not considered suitable for a pet</h4>
-		<script type="text/javascript" src="js/main.js"></script>
-	</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>
